@@ -12,7 +12,7 @@
 <p align="center">
   <a href="https://chromewebstore.google.com/detail/solvecha/nanhlnpggjipehifcaecgifkaicdoojp">Chrome Web Store</a> ·
   <a href="https://addons.mozilla.org/firefox/addon/solvecha/">Firefox Add-ons</a> ·
-  <a href="https://github.com/Solvecha/solvecha-extension/releases/latest">Version 0.1.10</a>
+  <a href="https://github.com/Solvecha/solvecha-extension/releases/latest">Version 0.1.11</a>
 </p>
 
 ---
@@ -28,14 +28,14 @@ A new version can reach the stores later than this page, because each store revi
 
 ## Download for automation
 
-The current release is **0.1.10**. Get `solvecha-chrome-0.1.10.zip` from [Releases](https://github.com/Solvecha/solvecha-extension/releases/latest) and unzip it.
+The current release is **0.1.11**. Get `solvecha-chrome-0.1.11.zip` from [Releases](https://github.com/Solvecha/solvecha-extension/releases/latest) and unzip it.
 
 ```bash
 curl -sL -o solvecha.zip https://github.com/Solvecha/solvecha-extension/releases/latest/download/solvecha-chrome.zip
 unzip -q solvecha.zip -d solvecha-extension
 ```
 
-Each release lists the SHA-256 of the files. `solvecha-firefox-0.1.10.xpi` is not signed. Load it as a temporary add-on (`about:debugging`, or `install_addon(path, temporary=True)` in Selenium). To install it for good, use the [store version](https://addons.mozilla.org/firefox/addon/solvecha/).
+Each release lists the SHA-256 of the files. `solvecha-firefox-0.1.11.xpi` is not signed. Load it as a temporary add-on (`about:debugging`, or `install_addon(path, temporary=True)` in Selenium). To install it for good, use the [store version](https://addons.mozilla.org/firefox/addon/solvecha/).
 
 ## Get an API key
 
