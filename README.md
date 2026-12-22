@@ -12,7 +12,7 @@
 <p align="center">
   <a href="https://chromewebstore.google.com/detail/solvecha/nanhlnpggjipehifcaecgifkaicdoojp">Chrome Web Store</a> ·
   <a href="https://addons.mozilla.org/firefox/addon/solvecha/">Firefox Add-ons</a> ·
-  <a href="https://github.com/Solvecha/solvecha-extension/releases/latest">Version 0.1.8</a>
+  <a href="https://github.com/Solvecha/solvecha-extension/releases/latest">Version 0.1.10</a>
 </p>
 
 ---
@@ -28,14 +28,14 @@ A new version can reach the stores later than this page, because each store revi
 
 ## Download for automation
 
-The current release is **0.1.8**. Get `solvecha-chrome-0.1.8.zip` from [Releases](https://github.com/Solvecha/solvecha-extension/releases/latest) and unzip it.
+The current release is **0.1.10**. Get `solvecha-chrome-0.1.10.zip` from [Releases](https://github.com/Solvecha/solvecha-extension/releases/latest) and unzip it.
 
 ```bash
 curl -sL -o solvecha.zip https://github.com/Solvecha/solvecha-extension/releases/latest/download/solvecha-chrome.zip
 unzip -q solvecha.zip -d solvecha-extension
 ```
 
-Each release lists the SHA-256 of the files. `solvecha-firefox-0.1.8.xpi` is not signed. Load it as a temporary add-on (`about:debugging`, or `install_addon(path, temporary=True)` in Selenium). To install it for good, use the [store version](https://addons.mozilla.org/firefox/addon/solvecha/).
+Each release lists the SHA-256 of the files. `solvecha-firefox-0.1.10.xpi` is not signed. Load it as a temporary add-on (`about:debugging`, or `install_addon(path, temporary=True)` in Selenium). To install it for good, use the [store version](https://addons.mozilla.org/firefox/addon/solvecha/).
 
 ## Get an API key
 
@@ -110,6 +110,40 @@ driver.get("https://www.google.com/recaptcha/api2/demo")
 ```
 
 Wait for the token before you submit a form: the field `g-recaptcha-response` holds a long token when the challenge is solved.
+
+## Agents and containers
+
+Some tools load the extension as a plain folder and cannot run a script in it (Skyvern, Docker, CI). Put the key in a file for them. This works in the Chrome zip from Releases, not in the store versions.
+
+1. Unzip the file into a folder, for example `extensions/solvecha`.
+2. In that folder, copy `solvecha.example.json` to `solvecha.json` and enter your key:
+
+```json
+{ "apiKey": "YOUR_API_KEY" }
+```
+
+3. Load the folder. The key in the file is used even in a fresh profile and wins over a saved key.
+
+**Skyvern** (`.env`, the folder must be `./extensions/solvecha` as Skyvern sees it):
+
+```bash
+EXTENSIONS_BASE_PATH=./extensions
+EXTENSIONS='["solvecha"]'
+```
+
+In Skyvern's Docker image, mount the folder too: `./extensions:/app/extensions`.
+
+**Docker, Selenium or any Chromium**:
+
+```bash
+xvfb-run chromium --disable-extensions-except=/extensions/solvecha --load-extension=/extensions/solvecha
+```
+
+On a server without a screen use `xvfb-run` or the flag `--headless=new`. The old headless mode loads no extensions. When the container runs as root, Chromium also needs `--no-sandbox`.
+
+Optional settings in the same file: `autoOpen`, `autoSolve`, `sendFeedback` (true or false), `openDelayMs`, `solveDelayMs`, `clickDelayMs`, `submitDelayMs` (milliseconds), `maxRounds` (1 to 50) and `excludedHosts` (a list such as `["*.example.com"]`). A file without a valid key is ignored.
+
+> **Keep the key private.** Never commit `solvecha.json` and never put it in a public Docker image. Add `solvecha.json` to `.gitignore` and `.dockerignore`, and mount it at run time. HAR files and traces of Playwright or Skyvern contain the key, so do not share them. An agent that may open `chrome-extension://` addresses can read the file: allow only `http` and `https`. If a key leaks, make a new one in the dashboard.
 
 ## Tips
 
