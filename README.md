@@ -5,26 +5,41 @@
 <h1 align="center">Solvecha browser extension</h1>
 
 <p align="center">
-  Solves reCAPTCHA v2 image challenges in Chrome, Chromium, Playwright, Puppeteer and Selenium.<br>
-  Uses your <a href="https://solvecha.com/?utm_source=github&utm_medium=readme&utm_campaign=solvecha-extension">Solvecha</a> API key. Free tier: 100 solves per day.
+  Official extension by solvecha.com. Solves reCAPTCHA v2 image challenges in Chrome, Firefox, Playwright, Puppeteer and Selenium.<br>
+  Uses your <a href="https://solvecha.com/?utm_source=github&utm_medium=readme&utm_campaign=solvecha-extension">Solvecha</a> API key. Free tier: 100 a day after you confirm your e-mail (20 before).
+</p>
+
+<p align="center">
+  <a href="https://chromewebstore.google.com/detail/solvecha/nanhlnpggjipehifcaecgifkaicdoojp">Chrome Web Store</a> ·
+  <a href="https://addons.mozilla.org/firefox/addon/solvecha/">Firefox Add-ons</a> ·
+  <a href="https://github.com/Solvecha/solvecha-extension/releases/latest">Version 0.1.8</a>
 </p>
 
 ---
 
-## Download
+## Install from a store
 
-Get the latest `solvecha-chrome-<version>.zip` from [Releases](https://github.com/Solvecha/solvecha-extension/releases/latest) and unzip it.
+For your own browser, use the store version. It updates itself.
+
+- [Chrome Web Store](https://chromewebstore.google.com/detail/solvecha/nanhlnpggjipehifcaecgifkaicdoojp)
+- [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/solvecha/)
+
+A new version can reach the stores later than this page, because each store reviews it first.
+
+## Download for automation
+
+The current release is **0.1.8**. Get `solvecha-chrome-0.1.8.zip` from [Releases](https://github.com/Solvecha/solvecha-extension/releases/latest) and unzip it.
 
 ```bash
 curl -sL -o solvecha.zip https://github.com/Solvecha/solvecha-extension/releases/latest/download/solvecha-chrome.zip
 unzip -q solvecha.zip -d solvecha-extension
 ```
 
-Each release lists the SHA-256 of the zip.
+Each release lists the SHA-256 of the files. `solvecha-firefox-0.1.8.xpi` is not signed. Load it as a temporary add-on (`about:debugging`, or `install_addon(path, temporary=True)` in Selenium). To install it for good, use the [store version](https://addons.mozilla.org/firefox/addon/solvecha/).
 
 ## Get an API key
 
-1. Create an account on [solvecha.com](https://solvecha.com/register?utm_source=github&utm_medium=readme&utm_campaign=solvecha-extension). No card needed.
+1. Create an account on [solvecha.com](https://solvecha.com/register?utm_source=github&utm_medium=readme&utm_campaign=solvecha-extension). No card needed. You get 100 solves a day after you confirm your e-mail (20 before).
 2. Copy your key from the [dashboard](https://solvecha.com/dashboard?utm_source=github&utm_medium=readme&utm_campaign=solvecha-extension).
 
 ## Chrome or Chromium by hand
@@ -104,7 +119,7 @@ Wait for the token before you submit a form: the field `g-recaptcha-response` ho
 
 ## What the extension sends
 
-Only to `api.solvecha.com`: the challenge pictures and the task text, and after each round whether Google accepted it (you can turn this off). No page addresses, no cookies. See the [privacy policy](https://solvecha.com/privacy?utm_source=github&utm_medium=readme&utm_campaign=solvecha-extension).
+Only to `api.solvecha.com`: the challenge pictures and the task text, and after each round whether Google accepted it (you can turn this off). No page addresses, no cookies. See the [privacy policy](https://solvecha.com/legal/privacy?utm_source=github&utm_medium=readme&utm_campaign=solvecha-extension).
 
 ## Links
 
